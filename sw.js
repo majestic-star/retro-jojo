@@ -1,7 +1,7 @@
 // 조조전 웹 실행기 — 서비스 워커 (tools/build-pwa.mjs 가 만든다)
 // 실행기 껍데기(아래 SHELL)만 기기에 담아 두고 거기서 먼저 꺼낸다 — 인터넷 없이도 열린다.
 // 게임 파일은 사용자가 고른 zip 을 기기에서 바로 읽고 세이브는 IndexedDB 에 있다 — 여기서는 받지도 담지도 않는다.
-const CACHE = 'retro-jojo-20261210094149'
+const CACHE = 'retro-jojo-20261210134549'
 const SHELL = ["./index.html","./manifest.webmanifest","./apple-touch-icon.png","./icon-192.png","./icon-512.png"]
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()))
